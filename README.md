@@ -1,6 +1,6 @@
 # verixo/sdk
 
-Official PHP SDK for the [Verixo](https://verixo.com) OTP-as-a-Service API.
+Official PHP SDK for the [Verixo](https://verifiedcore.com) OTP-as-a-Service API.
 
 ## Install
 

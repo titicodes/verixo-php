@@ -3,6 +3,12 @@
     "description": "Official PHP SDK for the Verixo OTP-as-a-Service API",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://verifiedcore.com",
+    "keywords": ["otp", "sms-verification", "verixo", "phone-verification"],
+    "support": {
+        "issues": "https://github.com/titicodes/verixo-php/issues",
+        "source": "https://github.com/titicodes/verixo-php"
+    },
     "require": {
         "php": ">=8.1",
         "ext-curl": "*",
