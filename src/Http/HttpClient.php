@@ -8,7 +8,7 @@ use Verixo\Exception\VerixoException;
 
 final class HttpClient
 {
-    private const DEFAULT_BASE_URL = 'https://api.verixo.com';
+    private const DEFAULT_BASE_URL = 'https://api.verifiedcore.com';
 
     public readonly string $apiKey;
     public readonly string $baseUrl;
