@@ -11,6 +11,7 @@ use Verixo\Resources\CallPlans;
 use Verixo\Resources\ESim;
 use Verixo\Resources\Numbers;
 use Verixo\Resources\Sessions;
+use Verixo\Resources\Wallet;
 
 final class Client
 {
@@ -21,6 +22,7 @@ final class Client
     public readonly Analytics $analytics;
     public readonly ESim $esim;
     public readonly CallPlans $callPlans;
+    public readonly Wallet $wallet;
 
     public function __construct(string $apiKey, ?string $baseUrl = null, int $timeout = 30)
     {
@@ -30,6 +32,7 @@ final class Client
         $this->analytics = new Analytics($this->http);
         $this->esim = new ESim($this->http);
         $this->callPlans = new CallPlans($this->http);
+        $this->wallet = new Wallet($this->http);
     }
 
     /**
