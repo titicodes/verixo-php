@@ -7,6 +7,8 @@ namespace Verixo;
 use Verixo\Http\HttpClient;
 use Verixo\Models\OtpPush;
 use Verixo\Resources\Analytics;
+use Verixo\Resources\CallPlans;
+use Verixo\Resources\ESim;
 use Verixo\Resources\Numbers;
 use Verixo\Resources\Sessions;
 
@@ -17,6 +19,8 @@ final class Client
     public readonly Numbers $numbers;
     public readonly Sessions $sessions;
     public readonly Analytics $analytics;
+    public readonly ESim $esim;
+    public readonly CallPlans $callPlans;
 
     public function __construct(string $apiKey, ?string $baseUrl = null, int $timeout = 30)
     {
@@ -24,6 +28,8 @@ final class Client
         $this->numbers = new Numbers($this->http);
         $this->sessions = new Sessions($this->http);
         $this->analytics = new Analytics($this->http);
+        $this->esim = new ESim($this->http);
+        $this->callPlans = new CallPlans($this->http);
     }
 
     /**
