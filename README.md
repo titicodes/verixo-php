@@ -1,6 +1,6 @@
 # verixo/sdk
 
-Official PHP SDK for the [Verixo](https://verifiedcore.com) OTP-as-a-Service API.
+Official PHP SDK for the [VerifiedCore](https://verifiedcore.com) API.
 
 ## Install
 
@@ -8,7 +8,40 @@ Official PHP SDK for the [Verixo](https://verifiedcore.com) OTP-as-a-Service API
 composer require verixo/sdk
 ```
 
-## Quickstart
+## Verify: send one-time codes to your own users
+
+Send a code to your user's phone at sign-up, login or 2FA, then check what
+they typed. VerifiedCore generates, delivers, rate-limits and expires the code.
+
+```php
+use Verixo\Client;
+use Verixo\Exception\VerixoException;
+
+$vc = new Client(getenv('VC_API_KEY'));
+
+// 1. Send a code
+$v = $vc->verify->start('+2348031234567', ip: $_SERVER['REMOTE_ADDR']);
+
+// 2. Check the code your user typed
+$r = $vc->verify->check($userInput, id: $v->id);
+if ($r->valid) {
+    // signed in
+} else {
+    echo "{$r->attemptsRemaining} attempts left\n";
+}
+```
+
+With a `vc_test_` key nothing is sent or charged, and the code is always
+`123456`, so you can build your flow end-to-end before going live.
+
+Other calls: `$vc->verify->get($id)`, `$vc->verify->list(page:, size:)`,
+`$vc->verify->settings()` and `$vc->verify->updateSettings(brandName:,
+allowedCountries:, codeLength:, ttlSeconds:)`.
+
+Failures throw a `VerixoException` whose `errorCode` says why, e.g.
+`COUNTRY_NOT_ALLOWED`, `INVALID_NUMBER`, `RESEND_TOO_SOON` or `RATE_LIMITED`.
+
+## Numbers
 
 ```php
 use Verixo\Client;

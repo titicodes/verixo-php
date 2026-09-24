@@ -1,10 +1,10 @@
 {
     "name": "verixo/sdk",
-    "description": "Official PHP SDK for the Verixo OTP-as-a-Service API",
+    "description": "Official PHP SDK for the VerifiedCore API: phone verification (Verify), eSIM, call plans, wallet",
     "type": "library",
     "license": "MIT",
     "homepage": "https://verifiedcore.com",
-    "keywords": ["otp", "sms-verification", "verixo", "phone-verification"],
+    "keywords": ["otp", "sms-verification", "verixo", "phone-verification", "2fa", "verify", "esim"],
     "support": {
         "issues": "https://github.com/titicodes/verixo-php/issues",
         "source": "https://github.com/titicodes/verixo-php"

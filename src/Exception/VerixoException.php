@@ -45,8 +45,13 @@ final class VerixoException extends Exception
         $decoded = json_decode($body, true);
         $decoded = is_array($decoded) ? $decoded : [];
 
-        $detail = $decoded['detail'] ?? $decoded['error'] ?? $decoded['message'] ?? null;
-        $errorCode = $decoded['grpcCode'] ?? $decoded['code'] ?? null;
+        // Some services (e.g. Verify) nest the error: {"error": {"code", "message"}}.
+        $nested = isset($decoded['error']) && is_array($decoded['error']) ? $decoded['error'] : [];
+        $str = static fn(mixed $v): ?string => is_string($v) && $v !== '' ? $v : null;
+
+        $detail = $str($decoded['detail'] ?? null) ?? $str($decoded['error'] ?? null)
+            ?? $str($nested['message'] ?? null) ?? $str($decoded['message'] ?? null);
+        $errorCode = $str($decoded['grpcCode'] ?? null) ?? $str($nested['code'] ?? null) ?? $str($decoded['code'] ?? null);
         $message = $detail ?? self::STATUS_FALLBACKS[$status] ?? "Request failed with status {$status}";
 
         return new self($message, $status, $errorCode, $detail, $decoded);

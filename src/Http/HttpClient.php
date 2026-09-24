@@ -48,6 +48,15 @@ final class HttpClient
         return $this->request('POST', $path, $body);
     }
 
+    /**
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>|null
+     */
+    public function put(string $path, ?array $body = null): ?array
+    {
+        return $this->request('PUT', $path, $body);
+    }
+
     public function delete(string $path): void
     {
         $this->request('DELETE', $path);
